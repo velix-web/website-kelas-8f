@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rumah Digital 8F</title>
+<meta name="description" content="Rumah Digital Kelas 8F — tempat cerita, kebersamaan, dan kenangan kelas 8F.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg-0:#050710;
+  --bg-1:#0a0d1c;
+  --navy:#0e1330;
+  --violet:#7c6ff0;
+  --violet-2:#a78bfa;
+  --cyan:#22d3ee;
+  --warm:#fbbf6d;
+  --text-hi:#f4f6ff;
+  --text:#dbe0f5;
+  --text-mut:#9aa2c4;
+  --text-faint:#6b7299;
+
+  --glass-1-bg: rgba(255,255,255,0.075);
+  --glass-1-bd: rgba(255,255,255,0.14);
+  --glass-2-bg: rgba(255,255,255,0.045);
+  --glass-2-bd: rgba(255,255,255,0.09);
+  --glass-blur: 20px;
+
+  --radius-lg: 28px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;
+
+  --ease: cubic-bezier(.22,.9,.32,1);
+  --dur: 260ms;
+
+  --nav-h: 76px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+}
+body{
+  margin:0;
+  min-width:0;
+  width:100%;
+  overflow-x:hidden;
+  font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:var(--text);
+  background:var(--bg-0);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.5;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4,p{margin:0;}
+section{width:100%;max-width:100%;}
+.container{
+  width:100%;
+  max-width:1280px;
+  margin-inline:auto;
+  padding-inline:clamp(18px,5vw,48px);
+}
+
+/* ============ BACKDROP ============ */
+.bg-scene{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(60% 45% at 82% 6%, rgba(124,111,240,0.28), transparent 60%),
+    radial-gradient(55% 40% at 10% 18%, rgba(34,211,238,0.16), transparent 60%),
+    radial-gradient(60% 55% at 25% 92%, rgba(124,111,240,0.20), transparent 60%),
+    radial-gradient(70% 50% at 95% 80%, rgba(34,211,238,0.12), transparent 60%),
+    linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 45%, var(--navy) 100%);
+}
+.bg-scene::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image:radial-gradient(rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size:3px 3px;
+  opacity:.5;
+  mix-blend-mode:overlay;
+}
+
+/* ============ GLASS PRIMITIVES ============ */
+.glass{
+  background:var(--glass-1-bg);
+  border:1px solid var(--glass-1-bd);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border-radius:var(--radius-md);
+  box-shadow:0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.glass-soft{
+  background:var(--glass-2-bg);
+  border:1px solid var(--glass-2-bd);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-radius:var(--radius-md);
+}
+
+/* ============ TYPE ============ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);
+  padding:7px 14px;
+  border-radius:999px;
+  background:rgba(34,211,238,0.08);
+  border:1px solid rgba(34,211,238,0.25);
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);}
+.section-title{
+  font-size:clamp(28px,4.4vw,44px);
+  font-weight:800;
+  letter-spacing:-0.02em;
+  color:var(--text-hi);
+  line-height:1.15;
+}
+.section-sub{
+  margin-top:var(--sp-3);
+  color:var(--text-mut);
+  font-size:clamp(15px,1.6vw,17px);
+  max-width:60ch;
+}
+.section-head{
+  display:flex;flex-direction:column;gap:var(--sp-3);
+  margin-bottom:clamp(28px,5vw,52px);
+}
+
+/* ============ REVEAL ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  height:var(--nav-h);
+  display:flex; align-items:center;
+}
+.nav-inner{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px clamp(18px,5vw,48px);
+}
+.nav-bar{
+  width:100%;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px 10px 16px;
+  border-radius:999px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  font-weight:800;
+}
+.brand-mark{
+  width:44px;height:44px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:var(--text-hi);
+  background:linear-gradient(140deg, rgba(124,111,240,0.9), rgba(34,211,238,0.75));
+  box-shadow:0 0 0 1px rgba(255,255,255,0.18) inset, 0 6px 18px rgba(124,111,240,0.35);
+  letter-spacing:-0.02em;
+  flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;}
+.brand-text b{font-size:15px;color:var(--text-hi);letter-spacing:-0.01em;}
+.brand-text span{font-size:11px;color:var(--text-faint);font-weight:600;letter-spacing:.05em;}
+
+.nav-links{
+  display:flex;align-items:center;gap:4px;
+}
+.nav-links a{
+  position:relative;
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:14.5px;font-weight:600;
+  color:var(--text-mut);
+  transition:color var(--dur) var(--ease), background var(--dur) var(--ease);
+  white-space:nowrap;
+}
+.nav-links a:hover{color:var(--text-hi);background:rgba(255,255,255,0.06);}
+.nav-links a.active{color:var(--text-hi);background:rgba(255,255,255,0.09);}
+.nav-links a.active::after{
+  content:"";position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--violet-2),var(--cyan));
+}
+
+.nav-toggle{
+  display:none;
+  width:44px;height:44px;border-radius:14px;
+  align-items:center;justify-content:center;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.14);
+  cursor:pointer;
+  flex-shrink:0;
+}
+.nav-toggle svg{width:20px;height:20px;stroke:var(--text-hi);}
+.nav-toggle .icon-close{display:none;}
+.nav-toggle.open .icon-menu{display:none;}
+.nav-toggle.open .icon-close{display:block;}
+
+.mobile-menu{
+  position:fixed; inset:0; z-index:99;
+  background:rgba(4,6,14,0.72);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  display:flex;flex-direction:column;
+  padding:calc(var(--nav-h) + 18px) 22px 32px;
+  opacity:0; visibility:hidden;
+  transform:translateY(-8px);
+  transition:opacity .32s var(--ease), transform .32s var(--ease), visibility .32s;
+}
+.mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+.mobile-menu nav{display:flex;flex-direction:column;gap:8px;}
+.mobile-menu a{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;
+  border-radius:16px;
+  font-size:18px;font-weight:700;color:var(--text-hi);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+}
+.mobile-menu a.active{
+  background:linear-gradient(120deg, rgba(124,111,240,0.22), rgba(34,211,238,0.14));
+  border-color:rgba(167,139,250,0.4);
+}
+.mobile-menu a svg{width:20px;height:20px;stroke:var(--cyan);flex-shrink:0;}
+.mobile-menu-foot{margin-top:auto;padding-top:24px;color:var(--text-faint);font-size:13px;text-align:center;}
+
+@media (max-width:900px){
+  .nav-links{display:none;}
+  .nav-toggle{display:flex;}
+}
+
+/* ============ ICON BUTTON GENERIC ============ */
+.icon-wrap{
+  width:52px;height:52px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(140deg, rgba(124,111,240,0.22), rgba(34,211,238,0.14));
+  border:1px solid rgba(255,255,255,0.14);
+  flex-shrink:0;
+}
+.icon-wrap svg{width:24px;height:24px;stroke:var(--text-hi);}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding-top:calc(var(--nav-h) + 24px);
+  padding-bottom:var(--sp-8);
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:var(--sp-8);
+  align-items:center;
+  width:100%;
+}
+.hero-copy .eyebrow{margin-bottom:var(--sp-5);}
+.hero-title{
+  font-size:clamp(40px,7vw,84px);
+  font-weight:800;
+  letter-spacing:-0.03em;
+  line-height:0.98;
+  color:var(--text-hi);
+}
+.hero-title .accent{
+  display:inline-block;
+  background:linear-gradient(120deg, var(--violet-2) 0%, var(--cyan) 60%, var(--warm) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 34px rgba(124,111,240,0.35));
+}
+.hero-slogan{
+  margin-top:var(--sp-5);
+  font-size:clamp(16px,1.9vw,19px);
+  color:var(--text-mut);
+  max-width:46ch;
+  font-style:italic;
+  font-weight:500;
+}
+.hero-meta{
+  margin-top:var(--sp-6);
+  display:flex;flex-wrap:wrap;gap:12px;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:13.5px;font-weight:600;
+  color:var(--text);
+}
+.chip svg{width:15px;height:15px;stroke:var(--cyan);}
+
+.hero-photo-wrap{
+  position:relative;
+  aspect-ratio:4/5;
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  padding:10px;
+}
+.hero-photo-wrap img{
+  width:100%;height:100%;object-fit:cover;border-radius:calc(var(--radius-lg) - 10px);
+}
+.hero-photo-glow{
+  position:absolute; inset:-40px;
+  z-index:-1;
+  background:radial-gradient(circle at 60% 20%, rgba(124,111,240,0.45), transparent 60%), radial-gradient(circle at 20% 90%, rgba(34,211,238,0.3), transparent 60%);
+  filter:blur(10px);
+}
+.hero-badge{
+  position:absolute; bottom:18px; left:18px; right:18px;
+  padding:14px 16px;
+  border-radius:16px;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-badge b{display:block;font-size:14px;color:var(--text-hi);}
+.hero-badge span{display:block;font-size:12px;color:var(--text-mut);}
+
+.quick-grid{
+  margin-top:clamp(40px,7vw,72px);
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:14px;
+}
+.quick-card{
+  display:flex;flex-direction:column;gap:14px;
+  padding:20px 18px;
+  border-radius:var(--radius-md);
+  transition:transform var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.quick-card:hover{transform:translateY(-5px);border-color:rgba(167,139,250,0.4);background:rgba(255,255,255,0.10);}
+.quick-card .icon-wrap{width:44px;height:44px;border-radius:13px;}
+.quick-card .icon-wrap svg{width:20px;height:20px;}
+.quick-card b{font-size:14.5px;color:var(--text-hi);font-weight:700;}
+.quick-card span{font-size:12.5px;color:var(--text-faint);}
+
+@media (max-width:1080px){
+  .hero-inner{grid-template-columns:1fr;gap:var(--sp-7);}
+  .hero-photo-wrap{max-width:420px;margin-inline:auto;width:100%;}
+}
+@media (max-width:760px){
+  .hero{padding-bottom:var(--sp-6);min-height:unset;padding-top:calc(var(--nav-h) + 20px);}
+  .quick-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-photo-wrap{aspect-ratio:4/3;max-width:340px;}
+}
+@media (max-width:420px){
+  .hero-meta{gap:8px;}
+  .chip{font-size:12.5px;padding:8px 13px;}
+}
+
+/* ============ WALI KELAS ============ */
+.teacher-card{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:0;
+  overflow:hidden;
+}
+.teacher-photo{
+  position:relative;
+  min-height:420px;
+}
+.teacher-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;}
+.teacher-photo::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg, transparent 60%, rgba(6,8,18,0.55));
+}
+.teacher-info{
+  padding:clamp(28px,4vw,52px);
+  display:flex;flex-direction:column;justify-content:center;
+  gap:var(--sp-4);
+}
+.teacher-info .eyebrow{align-self:flex-start;}
+.teacher-name{font-size:clamp(26px,3.4vw,38px);font-weight:800;color:var(--text-hi);letter-spacing:-0.02em;}
+.teacher-role{color:var(--cyan);font-weight:700;font-size:14.5px;letter-spacing:.02em;}
+.teacher-msg{color:var(--text-mut);font-size:15.5px;line-height:1.7;max-width:56ch;}
+.teacher-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;}
+
+@media (max-width:880px){
+  .teacher-card{grid-template-columns:1fr;}
+  .teacher-photo{min-height:320px;aspect-ratio:4/3;}
+  .teacher-info{padding:26px 22px 30px;}
+}
+
+/* ============ STRUKTUR ============ */
+.org-wrap{display:flex;flex-direction:column;align-items:center;gap:0;}
+.org-tier{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;width:100%;}
+.org-connector{width:2px;height:30px;background:linear-gradient(180deg, rgba(167,139,250,0.5), rgba(34,211,238,0.15));}
+.org-card{
+  padding:16px 20px;
+  border-radius:16px;
+  min-width:180px;
+  text-align:center;
+  display:flex;flex-direction:column;gap:4px;
+}
+.org-card b{font-size:14.5px;color:var(--text-hi);font-weight:700;}
+.org-card span{font-size:12px;color:var(--text-faint);font-weight:600;letter-spacing:.03em;text-transform:uppercase;}
+.org-card.tier-wali{
+  background:linear-gradient(140deg, rgba(124,111,240,0.28), rgba(34,211,238,0.14));
+  border:1px solid rgba(167,139,250,0.4);
+  box-shadow:0 0 40px rgba(124,111,240,0.18);
+  min-width:220px;
+}
+.org-card.tier-lead{border-color:rgba(167,139,250,0.28);}
+
+.org-section-grid{
+  margin-top:var(--sp-8);
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+.org-section-card{padding:22px;border-radius:var(--radius-md);}
+.org-section-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.org-section-head .icon-wrap{width:40px;height:40px;border-radius:12px;}
+.org-section-head .icon-wrap svg{width:18px;height:18px;}
+.org-section-head b{font-size:15px;color:var(--text-hi);font-weight:700;}
+.org-people{display:flex;flex-direction:column;gap:8px;}
+.org-person{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;
+  border-radius:11px;
+  background:rgba(255,255,255,0.035);
+  font-size:13.5px;color:var(--text);
+  font-weight:500;
+}
+.org-person .avatar-dot{
+  width:26px;height:26px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:var(--bg-0);
+  background:linear-gradient(140deg,var(--violet-2),var(--cyan));
+}
+
+/* mobile org: stacked cards, hide desktop tree */
+.org-tree{display:flex;flex-direction:column;align-items:center;}
+.org-mobile-list{display:none;flex-direction:column;gap:14px;}
+
+@media (max-width:900px){
+  .org-tree{display:none;}
+  .org-mobile-list{display:flex;}
+  .org-section-grid{grid-template-columns:1fr;margin-top:0;}
+  .om-card{padding:18px;border-radius:18px;display:flex;flex-direction:column;gap:12px;}
+  .om-tag{align-self:flex-start;}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .org-section-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+/* ============ PIKET ============ */
+.piket-today{
+  padding:clamp(22px,3.6vw,34px);
+  border-radius:var(--radius-lg);
+  margin-bottom:var(--sp-7);
+  display:flex;
+  align-items:center;
+  gap:24px;
+  background:linear-gradient(120deg, rgba(124,111,240,0.22), rgba(34,211,238,0.10));
+  border:1px solid rgba(167,139,250,0.35);
+  box-shadow:0 0 60px rgba(124,111,240,0.15);
+}
+.piket-today .icon-wrap{width:60px;height:60px;border-radius:18px;flex-shrink:0;}
+.piket-today .icon-wrap svg{width:28px;height:28px;}
+.piket-today-body b{display:block;font-size:12.5px;color:var(--cyan);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.piket-today-day{font-size:clamp(20px,2.6vw,26px);font-weight:800;color:var(--text-hi);margin-bottom:8px;}
+.piket-today-names{display:flex;flex-wrap:wrap;gap:8px;}
+.name-pill{
+  padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;
+  background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.12);color:var(--text-hi);
+}
+
+.piket-desktop{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.day-col{padding:18px;border-radius:var(--radius-md);}
+.day-col.is-today{border-color:rgba(167,139,250,0.5);background:rgba(124,111,240,0.10);}
+.day-col-head{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text-hi);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.day-col ul{display:flex;flex-direction:column;gap:7px;}
+.day-col li{font-size:13.5px;color:var(--text-mut);display:flex;align-items:center;gap:8px;}
+.day-col li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--cyan);flex-shrink:0;}
+
+.piket-mobile{display:none;}
+.day-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.day-tabs::-webkit-scrollbar{display:none;}
+.day-tab{
+  flex-shrink:0;
+  padding:11px 20px;border-radius:999px;
+  font-size:13.5px;font-weight:700;color:var(--text-mut);
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);
+  min-height:44px;
+  white-space:nowrap;
+}
+.day-tab.active{color:var(--bg-0);background:linear-gradient(120deg,var(--violet-2),var(--cyan));border-color:transparent;}
+.day-panel{margin-top:16px;padding:20px;border-radius:var(--radius-md);}
+.day-panel-title{font-size:15px;font-weight:800;color:var(--text-hi);margin-bottom:14px;}
+.day-panel ul{display:flex;flex-direction:column;gap:9px;}
+.day-panel li{
+  font-size:14.5px;color:var(--text);font-weight:500;
+  padding:11px 14px;border-radius:12px;background:rgba(255,255,255,0.035);
+  display:flex;align-items:center;gap:10px;
+}
+.day-panel li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cyan);flex-shrink:0;}
+
+@media (max-width:900px){
+  .piket-desktop{display:none;}
+  .piket-mobile{display:block;}
+  .piket-today{flex-direction:column;align-items:flex-start;text-align:left;}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .piket-desktop{grid-template-columns:repeat(3,1fr);}
+}
+
+/* ============ GALLERY ============ */
+.gallery-grid{
+  column-count:3; column-gap:16px;
+}
+.gallery-item{
+  break-inside:avoid;
+  margin-bottom:16px;
+  border-radius:var(--radius-md);
+  overflow:hidden;
+  position:relative;
+  cursor:pointer;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.gallery-item img{
+  width:100%;height:auto;display:block;
+  transition:transform .5s var(--ease);
+}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 55%, rgba(4,6,14,0.82));
+  opacity:0; transition:opacity var(--dur) var(--ease);
+  display:flex;align-items:flex-end;padding:16px;
+}
+.gallery-item:hover .gallery-overlay{opacity:1;}
+.gallery-overlay span{font-size:13px;font-weight:700;color:var(--text-hi);}
+.gallery-zoom{
+  position:absolute;top:12px;right:12px;
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(4,6,14,0.55);backdrop-filter:blur(6px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity var(--dur) var(--ease);
+}
+.gallery-item:hover .gallery-zoom{opacity:1;}
+.gallery-zoom svg{width:16px;height:16px;stroke:#fff;}
+
+@media (max-width:900px){ .gallery-grid{column-count:2;} }
+@media (max-width:430px){ .gallery-grid{column-count:1;} }
+
+/* ============ LIGHTBOX ============ */
+.lightbox{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(3,4,10,0.92);
+  backdrop-filter:blur(18px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity .3s var(--ease), visibility .3s;
+  padding:24px;
+}
+.lightbox.open{opacity:1;visibility:visible;}
+.lightbox-stage{position:relative;max-width:min(920px,92vw);max-height:88vh;width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;}
+.lightbox-stage img{
+  max-width:100%;max-height:74vh;width:auto;border-radius:18px;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.1);
+  opacity:0;transform:scale(.97);
+  transition:opacity .28s var(--ease), transform .28s var(--ease);
+}
+.lightbox-stage img.show{opacity:1;transform:scale(1);}
+.lightbox-caption{font-size:13.5px;color:var(--text-mut);font-weight:600;}
+.lightbox-close, .lightbox-nav{
+  position:absolute;
+  width:48px;height:48px;border-radius:50%;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.lightbox-close{top:-8px;right:-8px;}
+.lightbox-close svg{width:18px;height:18px;stroke:#fff;}
+.lightbox-nav svg{width:20px;height:20px;stroke:#fff;}
+.lightbox-prev{left:-64px;top:50%;transform:translateY(-50%);}
+.lightbox-next{right:-64px;top:50%;transform:translateY(-50%);}
+
+@media (max-width:900px){
+  .lightbox-close{top:auto;bottom:calc(-1 * (12vh + 10px));right:calc(50% - 24px - 34px);}
+  .lightbox-prev{left:auto;right:calc(50% + 10px);top:auto;bottom:calc(-1 * (12vh + 10px));transform:none;}
+  .lightbox-next{right:calc(50% - 44px - 10px);top:auto;bottom:calc(-1 * (12vh + 10px));transform:none;}
+  .lightbox-stage{padding-bottom:70px;}
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  padding:clamp(40px,6vw,64px) 0 clamp(24px,4vw,32px);
+  margin-top:clamp(60px,8vw,100px);
+}
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;
+  padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.footer-nav{display:flex;flex-wrap:wrap;gap:8px;}
+.footer-nav a{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--text-mut);}
+.footer-nav a:hover{color:var(--text-hi);background:rgba(255,255,255,0.06);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding-top:22px;
+  font-size:12.5px;color:var(--text-faint);
+}
+
+/* ============ SECTION SPACING ============ */
+.section{padding:clamp(64px,9vw,110px) 0;}
+
+/* ============ MISC ============ */
+.skip-link{position:absolute;left:-999px;top:0;background:var(--violet);color:#fff;padding:12px 18px;border-radius:10px;z-index:999;}
+.skip-link:focus{left:16px;top:16px;}
+a:focus-visible, button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#beranda">Lewati ke konten</a>
+<div class="bg-scene" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-bar glass">
+      <a href="#beranda" class="brand">
+        <span class="brand-mark">8F</span>
+        <span class="brand-text"><b>Rumah Digital 8F</b><span>Kelas 8F</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#beranda" data-nav>Beranda</a>
+        <a href="#wali-kelas" data-nav>Wali Kelas</a>
+        <a href="#struktur" data-nav>Struktur</a>
+        <a href="#jadwal" data-nav>Jadwal</a>
+        <a href="#piket" data-nav>Piket</a>
+        <a href="#album" data-nav>Album</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#beranda" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Beranda</a>
+    <a href="#wali-kelas" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>Wali Kelas</a>
+    <a href="#struktur" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4V13M12 13L6.6 17M12 13l5.4 4"/></svg>Struktur Kelas</a>
+    <a href="#jadwal" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>Jadwal Pelajaran</a>
+    <a href="#piket" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L9 15"/><path d="M9 15l-4.5 4.5"/><path d="M14 9l3-3 3 3"/><path d="M4 20l3.5-3.5"/></svg>Jadwal Piket</a>
+    <a href="#album" data-nav data-mobile><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M21 17l-5.5-5-4 3.5L8 12l-5 5"/></svg>Album Kenangan</a>
+  </nav>
+  <div class="mobile-menu-foot">Rumah Digital 8F &middot; Kelas 8F</div>
+</div>
+
+<main id="beranda">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="dot"></span>Rumah Digital Kelas 8F</span>
+        <h1 class="hero-title">RUMAH DIGITAL<br><span class="accent">8F</span></h1>
+        <p class="hero-slogan">&ldquo;Tempat cerita, kebersamaan, dan kenangan kelas 8F.&rdquo;</p>
+        <div class="hero-meta">
+          <span class="chip glass-soft" id="todayChip">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+            <span id="todayLabel">Memuat tanggal&hellip;</span>
+          </span>
+          <span class="chip glass-soft">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg>
+            Wali Kelas: Adi Abdul Hadi
+          </span>
+        </div>
+      </div>
+      <div class="hero-photo-wrap glass reveal">
+        <div class="hero-photo-glow" aria-hidden="true"></div>
+        <img src="https://i.ibb.co/XrtZL9mf/5776.jpg" alt="Momen kebersamaan kelas 8F" loading="eager">
+        <div class="hero-badge glass-soft">
+          <div class="icon-wrap" style="width:38px;height:38px;border-radius:11px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M21 17l-5.5-5-4 3.5L8 12l-5 5"/></svg>
+          </div>
+          <div><b>Album Kenangan 8F</b><span>Simpan tiap momen berharga</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK NAV -->
+  <section class="container">
+    <div class="quick-grid reveal">
+      <a href="#wali-kelas" class="quick-card glass-soft">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4.5 5-6 8-6s6.5 1.5 8 6"/></svg></div>
+        <div><b>Wali Kelas</b><br><span>Profil pembimbing</span></div>
+      </a>
+      <a href="#struktur" class="quick-card glass-soft">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="19" r="2.4"/><circle cx="19" cy="19" r="2.4"/><path d="M12 7.4V13M12 13L6.6 17M12 13l5.4 4"/></svg></div>
+        <div><b>Struktur Kelas</b><br><span>Kepengurusan 8F</span></div>
+      </a>
+      <a href="#jadwal" class="quick-card glass-soft">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></div>
+        <div><b>Jadwal Pelajaran</b><br><span>Rutinitas belajar</span></div>
+      </a>
+      <a href="#piket" class="quick-card glass-soft">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L9 15"/><path d="M9 15l-4.5 4.5"/><path d="M14 9l3-3 3 3"/><path d="M4 20l3.5-3.5"/></svg></div>
+        <div><b>Jadwal Piket</b><br><span>Giliran kebersihan</span></div>
+      </a>
+      <a href="#album" class="quick-card glass-soft">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2.3"/><path d="M21 17l-5.5-5-4 3.5L8 12l-5 5"/></svg></div>
+        <div><b>Album Kenangan</b><br><span>Foto &amp; cerita</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WALI KELAS -->
+  <section class="section" id="wali-kelas">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Wali Kelas 8F</span>
+        <h2 class="section-title">Pembimbing kelas kami</h2>
+        <p class="section-sub">Sosok yang membimbing dan mendampingi perjalanan kelas 8F sepanjang tahun ajaran.</p>
+      </div>
+      <div class="teacher-card glass reveal">
+        <div class="teacher-photo">
+          <img src="https://i.ibb.co/rGcrfMMR/5805.jpg" alt="Foto Bapak Adi Abdul Hadi, Wali Kelas 8F" loading="lazy">
+        </div>
+        <div class="teacher-info">
+          <span class="eyebrow"><span class="dot"></span>Wali Kelas</span>
+          <h3 class="teacher-name">Adi Abdul Hadi</h3>
+          <span class="teacher-role">Wali Kelas 8F</span>
+          <p class="teacher-msg">Dengan penuh kesabaran dan dedikasi, Bapak Adi Abdul Hadi membimbing kelas 8F untuk terus belajar, kompak, dan saling mendukung satu sama lain. Beliau adalah sosok yang selalu hadir dalam setiap langkah perjalanan kelas ini.</p>
+          <div class="teacher-tags">
+            <span class="chip glass-soft">Pembimbing Akademik</span>
+            <span class="chip glass-soft">Kelas 8F</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRUKTUR KELAS -->
+  <section class="section" id="struktur">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Struktur Organisasi</span>
+        <h2 class="section-title">Struktur Kelas 8F</h2>
+        <p class="section-sub">Kepengurusan yang menjalankan roda kebersamaan kelas 8F, dari wali kelas hingga seksi-seksi.</p>
+      </div>
+
+      <!-- Desktop tree -->
+      <div class="org-tree reveal">
+        <div class="org-wrap">
+          <div class="org-tier"><div class="org-card tier-wali glass"><span>Wali Kelas</span><b>Adi Abdul Hadi</b></div></div>
+          <div class="org-connector"></div>
+          <div class="org-tier"><div class="org-card tier-lead glass-soft"><span>Ketua Kelas</span><b>Muhammad Faqih</b></div></div>
+          <div class="org-connector"></div>
+          <div class="org-tier"><div class="org-card tier-lead glass-soft"><span>Wakil Ketua</span><b>Sidiq Satya D.</b></div></div>
+          <div class="org-connector"></div>
+          <div class="org-tier">
+            <div class="org-card glass-soft"><span>Sekretaris</span><b>Zahwa Gusti R.</b><b>Nayla Anastasya P.</b></div>
+            <div class="org-card glass-soft"><span>Bendahara</span><b>Graciella Reika I.</b><b>Syavira Anggraeni</b></div>
+          </div>
+        </div>
+
+        <div class="org-section-grid">
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-11 4 11M5.5 15h5M14 20l3-8 3 8M15.6 16.5h2.8"/></svg></div><b>Kebersihan</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">RA</span>Rafli Alaricsyh G.</div>
+              <div class="org-person"><span class="avatar-dot">EF</span>Eka Fadza</div>
+            </div>
+          </div>
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></div><b>Keamanan</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">VC</span>Vicky Casey P.</div>
+              <div class="org-person"><span class="avatar-dot">NM</span>Naufal Mufli H.</div>
+            </div>
+          </div>
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.35-9.5-9C.7 8 3 4.5 6.6 4.5c2 0 3.3 1 5.4 3 2.1-2 3.4-3 5.4-3C21 4.5 23.3 8 21.5 12c-2.5 4.65-9.5 9-9.5 9z"/></svg></div><b>Keagamaan</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">KA</span>Kevin Ardiansyah</div>
+              <div class="org-person"><span class="avatar-dot">AD</span>Amanda Dwi C.</div>
+            </div>
+          </div>
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21l3-9 5-6 5 6 3 9"/><path d="M9 21v-6h6v6"/></svg></div><b>Kepramukaan</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">OS</span>Otong Saputra W.</div>
+              <div class="org-person"><span class="avatar-dot">TN</span>Tiara Nur Aini</div>
+            </div>
+          </div>
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6c0 5.2-8.8 10.4-8.8 10.4S3.2 13.8 3.2 8.6a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9z"/></svg></div><b>Kesehatan</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">KP</span>Keyla Putri J.</div>
+              <div class="org-person"><span class="avatar-dot">BR</span>Bunga Rahmawati</div>
+            </div>
+          </div>
+          <div class="org-section-card glass-soft">
+            <div class="org-section-head"><div class="icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/></svg></div><b>Jasmani</b></div>
+            <div class="org-people">
+              <div class="org-person"><span class="avatar-dot">DS</span>Diki Saputra</div>
+              <div class="org-person"><span class="avatar-dot">AW</span>Ariska Widiya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile stacked -->
+      <div class="org-mobile-list reveal">
+        <div class="om-card glass">
+          <span class="eyebrow om-tag"><span class="dot"></span>Wali Kelas</span>
+          <div class="org-person"><span class="avatar-dot">AH</span>Adi Abdul Hadi</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Pimpinan Kelas</span>
+          <div class="org-person"><span class="avatar-dot">MF</span>Muhammad Faqih &mdash; Ketua Kelas</div>
+          <div class="org-person"><span class="avatar-dot">SS</span>Sidiq Satya D. &mdash; Wakil Ketua</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Administrasi</span>
+          <div class="org-person"><span class="avatar-dot">ZG</span>Zahwa Gusti R. &mdash; Sekretaris</div>
+          <div class="org-person"><span class="avatar-dot">NA</span>Nayla Anastasya P. &mdash; Sekretaris</div>
+          <div class="org-person"><span class="avatar-dot">GR</span>Graciella Reika I. &mdash; Bendahara</div>
+          <div class="org-person"><span class="avatar-dot">SA</span>Syavira Anggraeni &mdash; Bendahara</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Kebersihan</span>
+          <div class="org-person"><span class="avatar-dot">RA</span>Rafli Alaricsyh G.</div>
+          <div class="org-person"><span class="avatar-dot">EF</span>Eka Fadza</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Keamanan</span>
+          <div class="org-person"><span class="avatar-dot">VC</span>Vicky Casey P.</div>
+          <div class="org-person"><span class="avatar-dot">NM</span>Naufal Mufli H.</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Keagamaan</span>
+          <div class="org-person"><span class="avatar-dot">KA</span>Kevin Ardiansyah</div>
+          <div class="org-person"><span class="avatar-dot">AD</span>Amanda Dwi C.</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Kepramukaan</span>
+          <div class="org-person"><span class="avatar-dot">OS</span>Otong Saputra W.</div>
+          <div class="org-person"><span class="avatar-dot">TN</span>Tiara Nur Aini</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Kesehatan</span>
+          <div class="org-person"><span class="avatar-dot">KP</span>Keyla Putri J.</div>
+          <div class="org-person"><span class="avatar-dot">BR</span>Bunga Rahmawati</div>
+        </div>
+        <div class="om-card glass-soft">
+          <span class="eyebrow om-tag"><span class="dot"></span>Jasmani</span>
+          <div class="org-person"><span class="avatar-dot">DS</span>Diki Saputra</div>
+          <div class="org-person"><span class="avatar-dot">AW</span>Ariska Widiya</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JADWAL PELAJARAN -->
+  <section class="section" id="jadwal">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Jadwal Pelajaran</span>
+        <h2 class="section-title">Jadwal Pelajaran 8F</h2>
+        <p class="section-sub">Rutinitas belajar mingguan kelas 8F, Senin sampai Jum'at.</p>
+      </div>
+
+      <div class="piket-today glass reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+        </div>
+        <div class="piket-today-body">
+          <b>Pelajaran Hari Ini</b>
+          <div class="piket-today-day" id="jadwalTodayDay">&mdash;</div>
+          <div class="piket-today-names" id="jadwalTodayNames"></div>
+        </div>
+      </div>
+
+      <!-- Desktop 5-col -->
+      <div class="piket-desktop reveal" id="jadwalDesktop"></div>
+
+      <!-- Mobile tabs -->
+      <div class="piket-mobile reveal">
+        <div class="day-tabs" id="jadwalDayTabs"></div>
+        <div class="day-panel glass-soft" id="jadwalDayPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIKET -->
+  <section class="section" id="piket">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Jadwal Piket</span>
+        <h2 class="section-title">Piket Kebersihan 8F</h2>
+        <p class="section-sub">Giliran piket harian kelas 8F, Senin sampai Jumat.</p>
+      </div>
+
+      <div class="piket-today glass reveal">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4L9 15"/><path d="M9 15l-4.5 4.5"/><path d="M14 9l3-3 3 3"/><path d="M4 20l3.5-3.5"/></svg>
+        </div>
+        <div class="piket-today-body">
+          <b>Piket Hari Ini</b>
+          <div class="piket-today-day" id="piketTodayDay">&mdash;</div>
+          <div class="piket-today-names" id="piketTodayNames"></div>
+        </div>
+      </div>
+
+      <!-- Desktop 5-col -->
+      <div class="piket-desktop reveal" id="piketDesktop"></div>
+
+      <!-- Mobile tabs -->
+      <div class="piket-mobile reveal">
+        <div class="day-tabs" id="dayTabs"></div>
+        <div class="day-panel glass-soft" id="dayPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALBUM -->
+  <section class="section" id="album">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow"><span class="dot"></span>Album Kenangan</span>
+        <h2 class="section-title">Album Kenangan 8F</h2>
+        <p class="section-sub">Kumpulan momen berharga kelas 8F. Klik foto untuk melihat lebih besar.</p>
+      </div>
+      <div class="gallery-grid reveal" id="galleryGrid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+  <div class="lightbox-stage">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer container">
+  <div class="footer-top">
+    <div class="brand">
+      <span class="brand-mark">8F</span>
+      <span class="brand-text"><b>Rumah Digital 8F</b><span>Tempat cerita, kebersamaan &amp; kenangan</span></span>
+    </div>
+    <nav class="footer-nav">
+      <a href="#beranda">Beranda</a>
+      <a href="#wali-kelas">Wali Kelas</a>
+      <a href="#struktur">Struktur</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#piket">Piket</a>
+      <a href="#album">Album</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="year"></span> Kelas 8F. Dibuat dengan kebersamaan.</span>
+    <span>Rumah Digital Kelas 8F</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Data ---------- */
+  var PIKET = [
+    {key:"senin", label:"Senin", names:["Azmi","Shaktar","Ariska","Nur","Wildan","Vicky","Kevin","Otong"]},
+    {key:"selasa", label:"Selasa", names:["Ananda","Selpia","Zahwa","Fajri","Naufal M.","Adit","M Naufal"]},
+    {key:"rabu", label:"Rabu", names:["Faqih","Fikhri","Graciella","Syavira","Supriyatna","Keyla","Amanda"]},
+    {key:"kamis", label:"Kamis", names:["Rafli","Irwan","Tiara","Daffa","Jamilah","Diki","Carla"]},
+    {key:"jumat", label:"Jumat", names:["Bunga","Warman","Eka","Nayla","Sidiq","Dwika","Zhaki"]}
+  ];
+
+  var JADWAL = [
+    {key:"senin", label:"Senin", names:["Pendidikan Pancasila","Bahasa Sunda","Bahasa Indonesia","Informatika"]},
+    {key:"selasa", label:"Selasa", names:["IPA","Matematika","Penjasorkes","BTQ","PAI"]},
+    {key:"rabu", label:"Rabu", names:["IPA","KKA","IPS","Ekstrakurikuler"]},
+    {key:"kamis", label:"Kamis", names:["Bahasa Indonesia","Seni Rupa","Bahasa Inggris","Matematika"]},
+    {key:"jumat", label:"Jum'at", names:["Kokurikuler PjBL Lintas Mata Pelajaran"]}
+  ];
+
+  var GALLERY = [
+    {src:"https://i.ibb.co/XrtZL9mf/5776.jpg", cap:"Kebersamaan 8F"},
+    {src:"https://i.ibb.co/C5ZLGjCh/5791.jpg", cap:"Momen kelas 8F"},
+    {src:"https://i.ibb.co/LDP2GWrs/5778.jpg", cap:"Cerita 8F"},
+    {src:"https://i.ibb.co/kjKF3SB/5780.jpg", cap:"Kenangan 8F"},
+    {src:"https://i.ibb.co/k27q9vxr/5782.jpg", cap:"Keceriaan 8F"}
+  ];
+
+  var DAY_INDEX_TO_KEY = {1:"senin",2:"selasa",3:"rabu",4:"kamis",5:"jumat"};
+
+  /* ---------- Nav toggle ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  function closeMenu(){
+    navToggle.classList.remove("open");
+    navToggle.setAttribute("aria-expanded","false");
+    mobileMenu.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  navToggle.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    navToggle.classList.toggle("open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  });
+  document.querySelectorAll("[data-mobile]").forEach(function(a){
+    a.addEventListener("click", closeMenu);
+  });
+
+  /* ---------- Active nav on scroll ---------- */
+  var sections = ["beranda","wali-kelas","struktur","jadwal","piket","album"]
+    .map(function(id){ return document.getElementById(id); })
+    .filter(Boolean);
+  var navAnchors = document.querySelectorAll("[data-nav]");
+  function setActive(id){
+    navAnchors.forEach(function(a){
+      var match = a.getAttribute("href") === "#" + id;
+      a.classList.toggle("active", match);
+    });
+  }
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ setActive(entry.target.id); }
+      });
+    }, {rootMargin: "-45% 0px -50% 0px", threshold: 0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  if("IntersectionObserver" in window){
+    var revealIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in");
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* ---------- Today's date + piket ---------- */
+  var now = new Date();
+  var dayIdx = now.getDay(); // 0 Sun ... 6 Sat
+  var todayKey = DAY_INDEX_TO_KEY[dayIdx] || null;
+
+  var dateFmt = new Intl.DateTimeFormat("id-ID", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  document.getElementById("todayLabel").textContent = dateFmt.format(now);
+
+  var todayData = PIKET.filter(function(d){ return d.key === todayKey; })[0];
+  var todayDayEl = document.getElementById("piketTodayDay");
+  var todayNamesEl = document.getElementById("piketTodayNames");
+  if(todayData){
+    todayDayEl.textContent = todayData.label;
+    todayNamesEl.innerHTML = todayData.names.map(function(n){ return '<span class="name-pill">'+n+'</span>'; }).join("");
+  } else {
+    todayDayEl.textContent = "Akhir pekan";
+    todayNamesEl.innerHTML = '<span class="name-pill">Tidak ada piket hari ini</span>';
+  }
+
+  /* ---------- Desktop 5-column piket ---------- */
+  var piketDesktop = document.getElementById("piketDesktop");
+  piketDesktop.innerHTML = PIKET.map(function(d){
+    var isToday = d.key === todayKey;
+    return '<div class="day-col glass-soft'+(isToday?' is-today':'')+'">'
+      + '<div class="day-col-head">'+d.label+(isToday?' &middot; Hari ini':'')+'</div>'
+      + '<ul>' + d.names.map(function(n){ return '<li>'+n+'</li>'; }).join("") + '</ul>'
+      + '</div>';
+  }).join("");
+
+  /* ---------- Mobile day tabs ---------- */
+  var dayTabs = document.getElementById("dayTabs");
+  var dayPanel = document.getElementById("dayPanel");
+  function renderPanel(key){
+    var d = PIKET.filter(function(x){ return x.key === key; })[0];
+    if(!d) return;
+    dayPanel.innerHTML = '<div class="day-panel-title">Piket '+d.label+'</div>'
+      + '<ul>' + d.names.map(function(n){ return '<li>'+n+'</li>'; }).join("") + '</ul>';
+  }
+  function renderTabs(activeKey){
+    dayTabs.innerHTML = PIKET.map(function(d){
+      return '<button class="day-tab'+(d.key===activeKey?' active':'')+'" data-day="'+d.key+'">'+d.label+'</button>';
+    }).join("");
+    dayTabs.querySelectorAll(".day-tab").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        renderTabs(btn.getAttribute("data-day"));
+        renderPanel(btn.getAttribute("data-day"));
+      });
+    });
+  }
+  var initialKey = todayKey || "senin";
+  renderTabs(initialKey);
+  renderPanel(initialKey);
+
+  /* ---------- Jadwal Pelajaran (today card + desktop cols + mobile tabs) ---------- */
+  var jadwalToday = JADWAL.filter(function(d){ return d.key === todayKey; })[0];
+  var jadwalTodayDayEl = document.getElementById("jadwalTodayDay");
+  var jadwalTodayNamesEl = document.getElementById("jadwalTodayNames");
+  if(jadwalToday){
+    jadwalTodayDayEl.textContent = jadwalToday.label;
+    jadwalTodayNamesEl.innerHTML = jadwalToday.names.map(function(n){ return '<span class="name-pill">'+n+'</span>'; }).join("");
+  } else {
+    jadwalTodayDayEl.textContent = "Akhir pekan";
+    jadwalTodayNamesEl.innerHTML = '<span class="name-pill">Tidak ada pelajaran hari ini</span>';
+  }
+
+  var jadwalDesktop = document.getElementById("jadwalDesktop");
+  jadwalDesktop.innerHTML = JADWAL.map(function(d){
+    var isToday = d.key === todayKey;
+    return '<div class="day-col glass-soft'+(isToday?' is-today':'')+'">'
+      + '<div class="day-col-head">'+d.label+(isToday?' &middot; Hari ini':'')+'</div>'
+      + '<ul>' + d.names.map(function(n){ return '<li>'+n+'</li>'; }).join("") + '</ul>'
+      + '</div>';
+  }).join("");
+
+  var jadwalDayTabs = document.getElementById("jadwalDayTabs");
+  var jadwalDayPanel = document.getElementById("jadwalDayPanel");
+  function renderJadwalPanel(key){
+    var d = JADWAL.filter(function(x){ return x.key === key; })[0];
+    if(!d) return;
+    jadwalDayPanel.innerHTML = '<div class="day-panel-title">Pelajaran '+d.label+'</div>'
+      + '<ul>' + d.names.map(function(n){ return '<li>'+n+'</li>'; }).join("") + '</ul>';
+  }
+  function renderJadwalTabs(activeKey){
+    jadwalDayTabs.innerHTML = JADWAL.map(function(d){
+      return '<button class="day-tab'+(d.key===activeKey?' active':'')+'" data-day="'+d.key+'">'+d.label+'</button>';
+    }).join("");
+    jadwalDayTabs.querySelectorAll(".day-tab").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        renderJadwalTabs(btn.getAttribute("data-day"));
+        renderJadwalPanel(btn.getAttribute("data-day"));
+      });
+    });
+  }
+  var jadwalInitialKey = todayKey || "senin";
+  renderJadwalTabs(jadwalInitialKey);
+  renderJadwalPanel(jadwalInitialKey);
+
+  /* ---------- Gallery + Lightbox ---------- */
+  var galleryGrid = document.getElementById("galleryGrid");
+  galleryGrid.innerHTML = GALLERY.map(function(g, i){
+    return '<figure class="gallery-item" data-index="'+i+'" tabindex="0" role="button" aria-label="Buka foto: '+g.cap+'">'
+      + '<img src="'+g.src+'" alt="'+g.cap+'" loading="lazy">'
+      + '<div class="gallery-zoom"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/><line x1="11" y1="8" x2="11" y2="14"/></svg></div>'
+      + '<div class="gallery-overlay"><span>'+g.cap+'</span></div>'
+      + '</figure>';
+  }).join("");
+
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lightboxImg");
+  var lbCaption = document.getElementById("lightboxCaption");
+  var currentIndex = 0;
+
+  function openLightbox(i){
+    currentIndex = i;
+    showImage();
+    lightbox.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function showImage(){
+    lbImg.classList.remove("show");
+    var g = GALLERY[currentIndex];
+    var loader = new Image();
+    loader.onload = function(){
+      lbImg.src = g.src;
+      lbCaption.textContent = g.cap + "  \u00b7  " + (currentIndex+1) + " / " + GALLERY.length;
+      requestAnimationFrame(function(){ lbImg.classList.add("show"); });
+    };
+    loader.src = g.src;
+  }
+  function closeLightbox(){
+    lightbox.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  function nextImage(){ currentIndex = (currentIndex + 1) % GALLERY.length; showImage(); }
+  function prevImage(){ currentIndex = (currentIndex - 1 + GALLERY.length) % GALLERY.length; showImage(); }
+
+  galleryGrid.addEventListener("click", function(e){
+    var item = e.target.closest(".gallery-item");
+    if(item){ openLightbox(parseInt(item.getAttribute("data-index"), 10)); }
+  });
+  galleryGrid.addEventListener("keydown", function(e){
+    if(e.key === "Enter" || e.key === " "){
+      var item = e.target.closest(".gallery-item");
+      if(item){ e.preventDefault(); openLightbox(parseInt(item.getAttribute("data-index"), 10)); }
+    }
+  });
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxNext").addEventListener("click", nextImage);
+  document.getElementById("lightboxPrev").addEventListener("click", prevImage);
+  lightbox.addEventListener("click", function(e){ if(e.target === lightbox){ closeLightbox(); } });
+  document.addEventListener("keydown", function(e){
+    if(!lightbox.classList.contains("open")) return;
+    if(e.key === "Escape") closeLightbox();
+    if(e.key === "ArrowRight") nextImage();
+    if(e.key === "ArrowLeft") prevImage();
+  });
+
+  /* ---------- Footer year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+})();
+</script>
+</body>
+</html>
